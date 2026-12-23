@@ -1,0 +1,38 @@
+[project]
+name = "bench-ordenacao"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["matplotlib", "pandas"]
+
+[project.optional-dependencies]
+dev = ["mypy", "pandas-stubs", "pre-commit", "pytest", "ruff", "typeguard"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["bench"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "PT"]
+ignore = ["PT011"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["bench", "tests", "main.py"]
+
+[[tool.mypy.overrides]]
+module = ["matplotlib.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "--strict-markers --import-mode=importlib"
+markers = ["pendente: ainda não entrou no ciclo TDD (ignorado no commit)"]

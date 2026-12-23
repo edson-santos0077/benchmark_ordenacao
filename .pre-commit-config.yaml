@@ -1,0 +1,25 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff (lint)
+        entry: python -m ruff check --fix
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff (formatação)
+        entry: python -m ruff format
+        language: system
+        types: [python]
+      - id: mypy
+        name: mypy
+        entry: python -m mypy
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: typeguard
+        name: pytest + typeguard
+        entry: python -m pytest -q -m "not pendente" --typeguard-packages=bench
+        language: system
+        pass_filenames: false
+        always_run: true
